@@ -24,6 +24,7 @@ class HomePage extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
+            iconSize: 50,
             icon: const Icon(Icons.add_circle),
             onPressed: () {
               context.push('/createExpense');// Acción al presionar el ícono de notificaciones
@@ -32,69 +33,205 @@ class HomePage extends StatelessWidget {
         ],
       ),
       drawer:const MyDrawer(),
-      body:  SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        child: Padding(
-          padding: const EdgeInsets.only(top: 41),
-          child: SizedBox(
-              width: size.width,
-              child: Column(
+      body:  Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Padding(
+                padding: const EdgeInsets.only(top: 41),
+                child: Column(
+                  children: [
+                    ListTile(
+                      selectedColor: Colors.blue,
+                      leading: const Icon(Icons.food_bank_sharp),
+                      title: const Text('Desayuno'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.cyan,
+                      leading: const Icon(Icons.local_cafe),
+                      title: const Text('Almuerzo'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.cyan,
+                      leading: const Icon(Icons.thunderstorm_outlined),
+                      title: const Text('Luz'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.red,
+                      leading: const Icon(Icons.water_drop),
+                      title: const Text('Agua'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.blue,
+                      leading: const Icon(Icons.food_bank_sharp),
+                      title: const Text('Desayuno'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.cyan,
+                      leading: const Icon(Icons.local_cafe),
+                      title: const Text('Almuerzo'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.cyan,
+                      leading: const Icon(Icons.thunderstorm_outlined),
+                      title: const Text('Luz'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.red,
+                      leading: const Icon(Icons.water_drop),
+                      title: const Text('Agua'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                     ListTile(
+                      selectedColor: Colors.blue,
+                      leading: const Icon(Icons.food_bank_sharp),
+                      title: const Text('Desayuno'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.cyan,
+                      leading: const Icon(Icons.local_cafe),
+                      title: const Text('Almuerzo'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.cyan,
+                      leading: const Icon(Icons.thunderstorm_outlined),
+                      title: const Text('Luz'),
+                      onTap: () {
+                        
+                      },
+                    ),
+                    ListTile(
+                      selectedColor: Colors.red,
+                      leading: const Icon(Icons.water_drop),
+                      title: const Text('Agua'),
+                      onTap: () {
+                        
+                      },
+                    ),   
+                    
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Container(
+            padding: EdgeInsets.all(10.0),
+            color: Colors.white,
+            width: size.width,
+            height: size.height*0.25,
+            child: Card(
+              color: Colors.yellow[100],
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(30),
+                side: const BorderSide(
+                  color: Colors.black,
+                  width: 0.5,
+                ),
+              ),
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ListTile(
-                    selectedColor: Colors.cyan,
-                    leading: const Icon(Icons.food_bank_sharp),
-                    title: const Text('Desayuno'),
-                    onTap: () {
-                      // Cierra el drawer y navega
-                      Navigator.pop(context); //cierra el drawer
-                      context.push('/createExpense');
-                      //Navigator.pushNamed(context, '/createExpense'); //navega a la ruta
-                    },
+                children: [ 
+                  Container(
+                    color: Colors.yellow[100],
+                    width: size.width * 0.4,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Text("Presupuesto Asignado"),
+                        ),               
+                        Container(
+                          height: size.height*0.25*0.5 , 
+                          color: Colors.yellow[100],
+                          child: CircleAvatar(
+                            radius: 60,
+                            backgroundColor: Colors.yellow,
+                            child: Center(
+                              child: Text("500", style: TextStyle(fontSize: 40),),
+                            ),
+                          ),
+                        ),
+                        Text("Abril"),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text("01/04/20252"),
+                            SizedBox(width: size.width * 0.05,),
+                            Text("30/04/2025")
+                          ],
+                        )
+                      ],
+                    ),
                   ),
-                  ListTile(
-                    selectedColor: Colors.cyan,
-                    leading: const Icon(Icons.local_cafe),
-                    title: const Text('Almuerzo'),
-                    onTap: () {
-                      // Cierra el drawer y navega
-                      Navigator.pop(context); //cierra el drawer
-                      context.push('/createExpense');
-                      //Navigator.pushNamed(context, '/createExpense'); //navega a la ruta
-                    },
-                  ),
-                  ListTile(
-                    selectedColor: Colors.cyan,
-                    leading: const Icon(Icons.thunderstorm_outlined),
-                    title: const Text('Luz'),
-                    onTap: () {
-                      // Cierra el drawer y navega
-                      Navigator.pop(context); //cierra el drawer
-                      context.push('/createExpense');
-                      //Navigator.pushNamed(context, '/createExpense'); //navega a la ruta
-                    },
-                  ),
-                  ListTile(
-                    selectedColor: Colors.cyan,
-                    leading: const Icon(Icons.water_drop),
-                    title: const Text('Agua'),
-                    onTap: () {
-                      // Cierra el drawer y navega
-                      Navigator.pop(context); //cierra el drawer
-                      context.push('/createExpense');
-                      //Navigator.pushNamed(context, '/createExpense'); //navega a la ruta
-                    },
-                  ),
-                ],
-              )),
-        ),
+                  SizedBox(width: size.width * 0.05,),
+                  Container(
+                    color: Colors.yellow[100],
+                    width: size.width * 0.4,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Text("Presupuesto Asignado"),
+                        ),               
+                        Container(
+                          height: size.height*0.25*0.5 , 
+                          color: Colors.yellow[100],
+                          child: CircleAvatar(
+                            radius: 60,
+                            backgroundColor: Colors.yellow,
+                            child: Center(
+                              child: Text("500", style: TextStyle(fontSize: 40),),
+                            ),
+                          ),
+                        ),
+                        Text("Abril"),
+                        Text("Restan 14 días"),
+                      ],
+                    ),
+                  ), 
+                ],                
+              ),
+            ),
+          )
+        ],
       ),
     );
-    // This trailing comma makes auto-formatting nicer for build methods.
   }
 }
 
-class _GridMenuItem extends StatelessWidget {
+/*class _GridMenuItem extends StatelessWidget {
   final String text;
   final String? assetImage;
 
@@ -159,4 +296,4 @@ class _GridMenuItem extends StatelessWidget {
       ),
     );
   }
-}
+}*/
