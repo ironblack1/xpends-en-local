@@ -2,9 +2,102 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:xpends_app/screens/my_drawer.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   
   const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  final List<Map<String, dynamic>> gastos = [
+    {
+      'icono': Icons.restaurant,
+      'categoria': 'Comida',
+      'gasto': 25.50,
+      'presupuesto': 100.0,
+      'color': Colors.blue,
+    },
+    {
+      'icono': Icons.shopping_cart,
+      'categoria': 'Compras',
+      'gasto': 120.75,
+      'presupuesto': 200.0,
+      'color': Colors.green,
+    },
+    {
+      'icono': Icons.directions_car,
+      'categoria': 'Transporte',
+      'gasto': 45.00,
+      'presupuesto': 150.0,
+      'color': Colors.orange,
+    },
+    {
+      'icono': Icons.home,
+      'categoria': 'Hogar',
+      'gasto': 80.25,
+      'presupuesto': 300.0,
+      'color': Colors.purple,
+    },
+    {
+      'icono': Icons.movie,
+      'categoria': 'Entretenimiento',
+      'gasto': 35.50,
+      'presupuesto': 100.0,
+      'color': Colors.red,
+    },
+    {
+    'icono': Icons.lightbulb_outline,
+    'categoria': 'Luz',
+    'gasto': 85.50,
+    'presupuesto': 150.0,
+    'color': Colors.amber,
+  },
+  {
+    'icono': Icons.water_drop_outlined,
+    'categoria': 'Agua',
+    'gasto': 45.00,
+    'presupuesto': 80.0,
+    'color': Colors.blue,
+  },
+  {
+    'icono': Icons.phone_android,
+    'categoria': 'Teléfono',
+    'gasto': 35.99,
+    'presupuesto': 50.0,
+    'color': Colors.green,
+  },
+  {
+    'icono': Icons.checkroom,
+    'categoria': 'Ropa',
+    'gasto': 120.75,
+    'presupuesto': 200.0,
+    'color': Colors.purple,
+  },
+  {
+    'icono': Icons.more_horiz,
+    'categoria': 'Varios',
+    'gasto': 65.25,
+    'presupuesto': 150.0,
+    'color': Colors.grey,
+  },
+  ];
+
+  void _actualizarPresupuesto(Map<String, dynamic> resultado) {
+    setState(() {
+      final index = gastos.indexWhere(
+        (g) => g['categoria'] == resultado['categoria']
+      );
+      if (index != -1) {
+        gastos[index]['presupuesto'] = resultado['nuevoPresupuesto'];
+      }
+    });
+  }
+  
+  double get totalPresupuesto => gastos.fold(0, (sum, item) => sum + (item['presupuesto'] as num).toDouble());
+  double get totalGastado => gastos.fold(0, (sum, item) => sum + (item['gasto'] as num).toDouble());
+  double get totalDisponible => totalPresupuesto - totalGastado;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +120,7 @@ class HomePage extends StatelessWidget {
             iconSize: 50,
             icon: const Icon(Icons.add_circle),
             onPressed: () {
-              context.push('/createExpense');// Acción al presionar el ícono de notificaciones
+              context.push('/createExpense');
             },
           ),
         ],
@@ -35,110 +128,89 @@ class HomePage extends StatelessWidget {
       drawer:const MyDrawer(),
       body:  Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.only(top:8.0),
+            child: Text("ABRIL 2025", style: TextStyle(fontSize: size.height*0.03),),
+          ),
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: Padding(
-                padding: const EdgeInsets.only(top: 41),
+                padding: const EdgeInsets.only(top: 21),
                 child: Column(
                   children: [
-                    ListTile(
-                      selectedColor: Colors.blue,
-                      leading: const Icon(Icons.food_bank_sharp),
-                      title: const Text('Desayuno'),
-                      onTap: () {
-                        
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: gastos.length,
+                      itemBuilder: (context, index) {
+                        final gasto = gastos[index];
+                        return InkWell(
+                          onTap: () async {
+                            final resultado = await context.push(
+                              '/editBudget',
+                              extra: {
+                                'categoria': gasto['categoria'],
+                                'gastoActual': gasto['gasto'],
+                                'presupuesto': gasto['presupuesto'],
+                                'color': gasto['color'].value,
+                                'icono': gasto['icono'].codePoint,
+                              },
+                            );
+                            if (resultado is Map<String, dynamic>) {
+                              _actualizarPresupuesto(resultado);
+                            }
+                          },
+                          child: Card(
+                            elevation: 4,
+                            margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                            child: Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 50,
+                                    height: 50,
+                                    decoration: BoxDecoration(
+                                      color: gasto['color'].withOpacity(0.2),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(gasto['icono'], color: gasto['color'], size: 30),
+                                  ),
+                                  SizedBox(width: 16),
+                                  Expanded(
+                                    child: Text(
+                                      gasto['categoria'],
+                                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                    ),
+                                  ),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        '\$${gasto['gasto'].toStringAsFixed(2)}',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      SizedBox(height: 2),
+                                      Text(
+                                        'Presupuesto: \$${gasto['presupuesto']}',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
                       },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.cyan,
-                      leading: const Icon(Icons.local_cafe),
-                      title: const Text('Almuerzo'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.cyan,
-                      leading: const Icon(Icons.thunderstorm_outlined),
-                      title: const Text('Luz'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.red,
-                      leading: const Icon(Icons.water_drop),
-                      title: const Text('Agua'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.blue,
-                      leading: const Icon(Icons.food_bank_sharp),
-                      title: const Text('Desayuno'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.cyan,
-                      leading: const Icon(Icons.local_cafe),
-                      title: const Text('Almuerzo'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.cyan,
-                      leading: const Icon(Icons.thunderstorm_outlined),
-                      title: const Text('Luz'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.red,
-                      leading: const Icon(Icons.water_drop),
-                      title: const Text('Agua'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                     ListTile(
-                      selectedColor: Colors.blue,
-                      leading: const Icon(Icons.food_bank_sharp),
-                      title: const Text('Desayuno'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.cyan,
-                      leading: const Icon(Icons.local_cafe),
-                      title: const Text('Almuerzo'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.cyan,
-                      leading: const Icon(Icons.thunderstorm_outlined),
-                      title: const Text('Luz'),
-                      onTap: () {
-                        
-                      },
-                    ),
-                    ListTile(
-                      selectedColor: Colors.red,
-                      leading: const Icon(Icons.water_drop),
-                      title: const Text('Agua'),
-                      onTap: () {
-                        
-                      },
-                    ),   
-                    
+                    ), 
                   ],
                 ),
               ),
@@ -150,6 +222,7 @@ class HomePage extends StatelessWidget {
             width: size.width,
             height: size.height*0.25,
             child: Card(
+              elevation: 5,
               color: Colors.yellow[100],
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(30),
@@ -178,7 +251,7 @@ class HomePage extends StatelessWidget {
                             radius: 60,
                             backgroundColor: Colors.yellow,
                             child: Center(
-                              child: Text("500", style: TextStyle(fontSize: 40),),
+                              child: Text('\$${totalPresupuesto.toStringAsFixed(0)}', style: TextStyle(fontSize: 30),),
                             ),
                           ),
                         ),
@@ -203,7 +276,7 @@ class HomePage extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
-                          child: Text("Presupuesto Asignado"),
+                          child: Text("Presupuesto Disponible"),
                         ),               
                         Container(
                           height: size.height*0.25*0.5 , 
@@ -212,7 +285,7 @@ class HomePage extends StatelessWidget {
                             radius: 60,
                             backgroundColor: Colors.yellow,
                             child: Center(
-                              child: Text("500", style: TextStyle(fontSize: 40),),
+                              child: Text('\$${totalDisponible.toStringAsFixed(0)}', style: TextStyle(fontSize: 30),),
                             ),
                           ),
                         ),
@@ -230,70 +303,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-
-/*class _GridMenuItem extends StatelessWidget {
-  final String text;
-  final String? assetImage;
-
-  const _GridMenuItem({
-    required this.text,
-    this.assetImage,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(8.0),
-      child: SizedBox(
-        height: 220,
-        width: 180,
-        child: Card(
-          elevation: 5,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-            side: const BorderSide(
-              color: Colors.grey,
-              width: 0.5,
-            ),
-          ),
-          surfaceTintColor: Colors.white,
-          shadowColor: Colors.black,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              ClipRRect(
-                clipBehavior: Clip.hardEdge,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(10),
-                ),
-                child: SizedBox(
-                  height: 150,
-                  child: Image(
-                    image: AssetImage('assets/images/$assetImage'),
-                    width: double.infinity,
-                    fit: BoxFit.fitWidth,
-                  ),
-                ),
-              ),
-              Container(
-                color: Colors.white,
-                width: double.infinity,
-                padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  text,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              )
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}*/

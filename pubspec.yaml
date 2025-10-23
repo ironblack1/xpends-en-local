@@ -12,6 +12,8 @@ dependencies:
     sdk: flutter
   go_router: ^16.2.5
 
+  intl: ^0.20.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
